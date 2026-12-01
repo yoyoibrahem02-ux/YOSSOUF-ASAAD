@@ -1,8 +1,8 @@
-# Lab 2 Deliverables
-## File Organization
-- index.html: Contains six div elements (A to F) representing the core layout structure.
-- styleA.css: Styles the elements using vertical Flexbox layout, alternating background colors, and centering.
-- styleB.css: Styles the elements using horizontal layout with no wrapping, custom left borders, hover effects, and absolute positioning for box F.
+# Reading List (MERN)
 
-## Challenges
-- Position box F at the bottom right corner using absolute positioning while keeping the other elements inline without wrapping.
+Full-stack Reading List application built with React (Vite), Node.js, Express, and MongoDB.
+
+## Run
+- Start MongoDB: `docker compose up -d`
+- Start backend (`server`): `npm run dev` (http://localhost:3000)
+- Start frontend (`client`): `npm run dev` (http://localhost:5173)

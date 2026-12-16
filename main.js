@@ -1,48 +1,70 @@
-import { Student } from "./models.js";
-import { fetchStudents } from "./database.js";
-import {
-  calculateClassAverage,
-  findTopStudent,
-  filterStudents,
-} from "./analytics.js";
+import { Task, TaskManager } from "./taskManager.js";
+import { fetchTasks } from "./api.js";
 
-fetchStudents((rawData) => {
-  const students = rawData.map(
-    (item) => new Student(item.id, item.name, item.courses)
-  );
+const loadTasksBtn = document.getElementById("loadTasksBtn");
+const statusMessage = document.getElementById("statusMessage");
+const taskList = document.getElementById("taskList");
 
-  console.log("\nTesting Immutability:");
-  console.log(`Original ID: ${students[0].id}`);
-  console.log("Attempting to change ID to 999...");
+const taskManager = new TaskManager();
+
+function renderTasks() {
+  taskList.innerHTML = "";
+
+  taskManager.tasks.forEach((task) => {
+    const taskEl = document.createElement("div");
+    taskEl.className = task.completed ? "task completed" : "task";
+
+    const titleEl = document.createElement("span");
+    titleEl.className = "task-title";
+    titleEl.textContent = task.title;
+
+    const actionsEl = document.createElement("div");
+    actionsEl.className = "task-actions";
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.textContent = "Toggle";
+    toggleBtn.addEventListener("click", () => {
+      taskManager.toggleTask(task.id);
+      renderTasks();
+    });
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.textContent = "Delete";
+    deleteBtn.addEventListener("click", () => {
+      taskManager.removeTask(task.id);
+      renderTasks();
+    });
+
+    actionsEl.appendChild(toggleBtn);
+    actionsEl.appendChild(deleteBtn);
+
+    taskEl.appendChild(titleEl);
+    taskEl.appendChild(actionsEl);
+
+    taskList.appendChild(taskEl);
+  });
+}
+
+async function handleLoadTasks() {
+  statusMessage.textContent = "Loading tasks...";
 
   try {
-    students[0].id = 999;
-  } catch (error) {
-    // في الوضع الصارم (Strict Mode) قد يرمي خطأ TypeError وهو سلوك متوقع لخاصية writable: false
-  }
+    const rawData = await fetchTasks();
+    const jsonString = JSON.stringify(rawData);
+    const parsedData = JSON.parse(jsonString);
 
-  console.log(`Final ID: ${students[0].id} (Success: ID did not change)`);
-
-  const course101Avg = calculateClassAverage(students, 101);
-  const topStudent = findTopStudent(students);
-  const course102Students = filterStudents(students, (student) =>
-    student.courses.some((course) => course.courseId === 102)
-  );
-
-  console.log("\n--- Analytics Report ---");
-  console.log(`Class Average for Course 101: ${Number(course101Avg.toFixed(2))}`);
-
-  if (topStudent) {
-    console.log(
-      `Top Student: ${topStudent.name} (Average: ${Number(
-        topStudent.getAverage().toFixed(2)
-      )})`
+    const taskInstances = parsedData.map(
+      (item) => new Task(item.id, item.title, item.completed)
     );
-  }
 
-  console.log(
-    `Students in Course 102: ${course102Students
-      .map((student) => student.name)
-      .join(", ")}`
-  );
-});
+    taskManager.setTasks(taskInstances);
+    renderTasks();
+    statusMessage.textContent = "";
+  } catch (error) {
+    statusMessage.textContent = "Failed to load tasks.";
+  }
+}
+
+loadTasksBtn.addEventListener("click", handleLoadTasks);

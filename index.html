@@ -1,13 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>client</title>
+    <title>Task Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <main class="dashboard">
+      <h1>Task Dashboard</h1>
+      <button id="loadTasksBtn" type="button">Load Tasks</button>
+      <p id="statusMessage" aria-live="polite"></p>
+      <div id="taskList"></div>
+    </main>
+
+    <script type="module" src="./main.js"></script>
   </body>
 </html>

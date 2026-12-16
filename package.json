@@ -1,15 +1,13 @@
 {
-  "name": "server",
+  "name": "lab3",
   "version": "1.0.0",
-  "type": "module",
+  "description": "A simple JavaScript grading and analytics system built for the Web Programming course. It simulates fetching student records asynchronously and runs basic reports on their grades.",
+  "main": "main.js",
   "scripts": {
-    "start": "node --env-file=.env server.js",
-    "dev": "node --watch --env-file=.env server.js",
-    "seed": "node --env-file=.env seed.js"
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "dependencies": {
-    "cors": "^2.8.5",
-    "express": "^5.0.1",
-    "mongoose": "^8.9.0"
-  }
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
 }

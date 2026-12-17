@@ -1,8 +1,8 @@
 import { useEffect, useReducer, useState } from "react";
 import { fetchPosts } from "../api/postsApi";
 import { initialState, postsReducer } from "../assets/assets/postsReducer";
-import FilterForm from "./FilterForm";
-import PostList from "./PostList";
+import FilterForm from "../components/FilterForm";
+import PostList from "../components/PostList";
 
 function App() {
   const [state, dispatch] = useReducer(postsReducer, initialState);
